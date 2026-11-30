@@ -1,10 +1,7 @@
-# Лабораторная работа №9, вариант 8. Часть 1: Sequence_2
-# an = 4 + 0.3*a(n-1), a0 = 1;  bn = 2.5 * 0.5^n;  специальная: Фибоначчи;  func = cos(x)
 import math  # для math.cos
 import operator  # для умножения в accumulate
 from itertools import accumulate  # накопление сумм и произведений
 from typing import Callable  # для аннотации Callable
-
 
 class SequenceAnalyzer:  # класс для работы с числовыми последовательностями
     def __init__(self, elements: list[float], name: str = "Sequence"):  # конструктор
@@ -24,7 +21,7 @@ class SequenceAnalyzer:  # класс для работы с числовыми 
         parts = e if len(e) <= 10 else e[:5] + ["..."] + e[-2:]  # если больше 10: 5 первых, ..., 2 последних
         return "[" + ", ".join(map(str, parts)) + "]"
 
-    # ---------- альтернативные конструкторы ----------
+    #альтернативные конструкторы
     @classmethod
     def from_formula(cls, formula: Callable, n: int) -> "SequenceAnalyzer":  # из формулы formula(k)
         return cls([formula(k) for k in range(n)], name="Formula")  # cls(...), а не имя класса
@@ -42,7 +39,7 @@ class SequenceAnalyzer:  # класс для работы с числовыми 
             a, b = b, a + b  # сдвигаем пару вперёд
         return cls(elements, name="Fibonacci")
 
-    # ---------- методы анализа (возвращают НОВЫЙ объект) ----------
+    #методы анализа (возвращают НОВЫЙ объект)
     def partial_sums(self) -> "SequenceAnalyzer":  # частичные суммы
         return self.__class__(list(accumulate(self.elements)), f"{self.name}_sums")  # self.__class__ для наследников
 
@@ -57,13 +54,11 @@ class SequenceAnalyzer:  # класс для работы с числовыми 
     def partial_products(self) -> "SequenceAnalyzer":  # частичные произведения
         return self.__class__(list(accumulate(self.elements, operator.mul)), f"{self.name}_products")
 
-
 def arithmetic_formula(k: int, a0: float = 1.0) -> float:  # a_k = 4 + 0.3 * a_(k-1), a_0 = 1
     value = a0  # начинаем с a0
     for _ in range(k):  # k раз применяем рекуррентную формулу
         value = 4 + 0.3 * value
     return value
-
 
 def read_positive_int(prompt: str) -> int:  # считывание числа с консоли
     while True:  # пока не введут нормально
@@ -74,7 +69,6 @@ def read_positive_int(prompt: str) -> int:  # считывание числа с
         except ValueError:  # если ввели не число
             pass
         print("Нужно ввести целое положительное число!")
-
 
 if __name__ == "__main__":
     print("=== 4.1. Арифметическая прогрессия an = 4 + 0.3*a(n-1), a0 = 1 ===")
