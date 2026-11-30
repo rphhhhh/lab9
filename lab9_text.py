@@ -1,7 +1,5 @@
-# Лабораторная работа №9, вариант 8. Часть 2: Text_6 «Статист текста»
 import re  # для разбиения текста на слова
 from collections import Counter  # для подсчёта слов
-
 
 class TextProcessor:  # класс для обработки текста
     def __init__(self, text: str, name: str = "Text"):  # конструктор
@@ -22,7 +20,7 @@ class TextProcessor:  # класс для обработки текста
             return NotImplemented
         return self.__class__(self.text + other.text, f"{self.name}+{other.name}")  # новый объект
 
-    # ---------- альтернативные конструкторы ----------
+    #альтернативные конструкторы
     @classmethod
     def from_file(cls, filename: str, encoding: str = "utf-8") -> "TextProcessor":  # из файла
         try:
@@ -39,7 +37,7 @@ class TextProcessor:  # класс для обработки текста
     def from_words(cls, words: list[str]) -> "TextProcessor":  # из списка слов (для варианта)
         return cls(" ".join(words), name="Words")
 
-    # ---------- методы обработки ----------
+    #методы обработки
     def _words(self) -> list[str]:  # слова в нижнем регистре без знаков препинания
         return re.findall(r"\w+", self.text.lower())
 
@@ -52,14 +50,13 @@ class TextProcessor:  # класс для обработки текста
     def unique_words(self) -> list[str]:  # уникальные слова, порядок сохраняется
         return list(dict.fromkeys(self._words()))
 
-    # ---------- сохранение ----------
+    #сохранение
     def to_file(self, filename: str, encoding: str = "utf-8", mode: str = "w") -> None:  # запись в файл
         try:
             with open(filename, mode, encoding=encoding) as f:
                 f.write(self.text)
         except OSError as e:  # сюда попадает и PermissionError (нет прав на запись)
             print(f"Ошибка при записи в файл '{filename}': {e}")
-
 
 if __name__ == "__main__":
     with open("input.txt", "w", encoding="utf-8") as f:  # создаём input.txt (5 строк)
