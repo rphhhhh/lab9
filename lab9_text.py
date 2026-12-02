@@ -1,4 +1,4 @@
-import re  # для разбиения текста на слова
+import re
 from collections import Counter  # для подсчёта слов
 
 class TextProcessor:  # класс для обработки текста
@@ -34,7 +34,7 @@ class TextProcessor:  # класс для обработки текста
         return cls(text, name="String")
 
     @classmethod
-    def from_words(cls, words: list[str]) -> "TextProcessor":  # из списка слов (для варианта)
+    def from_words(cls, words: list[str]) -> "TextProcessor":  # из списка слов
         return cls(" ".join(words), name="Words")
 
     #методы обработки
@@ -55,7 +55,7 @@ class TextProcessor:  # класс для обработки текста
         try:
             with open(filename, mode, encoding=encoding) as f:
                 f.write(self.text)
-        except OSError as e:  # сюда попадает и PermissionError (нет прав на запись)
+        except OSError as e:  # сюда попадает и PermissionError
             print(f"Ошибка при записи в файл '{filename}': {e}")
 
 if __name__ == "__main__":
