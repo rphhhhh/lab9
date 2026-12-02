@@ -1,5 +1,5 @@
-import math  # для math.cos
-import operator  # для умножения в accumulate
+import math  
+import operator 
 from itertools import accumulate  # накопление сумм и произведений
 from typing import Callable  # для аннотации Callable
 
@@ -8,13 +8,13 @@ class SequenceAnalyzer:  # класс для работы с числовыми 
         self.elements: list[float] = [float(x) for x in elements]  # копия списка, всё во float
         self.name: str = name  # имя последовательности
 
-    def __len__(self) -> int:  # количество элементов
+    def __len__(self) -> int:  # кол-во элементов
         return len(self.elements)
 
     def __getitem__(self, index: int | slice) -> "float | SequenceAnalyzer":  # доступ по индексу
         if isinstance(index, slice):  # если взяли срез
             return self.__class__(self.elements[index], f"{self.name}_slice")  # возвращаем новый объект
-        return self.elements[index]  # иначе просто элемент
+        return self.elements[index]
 
     def __str__(self) -> str:  # красивый вывод
         e = self.elements
@@ -34,7 +34,7 @@ class SequenceAnalyzer:  # класс для работы с числовыми 
     def special_sequence(cls, n: int) -> "SequenceAnalyzer":  # вариант 2: Фибоначчи
         elements: list[float] = []
         a, b = 1, 1  # первые два числа 1, 1 (как в примере из методички)
-        for _ in range(n):  # n раз
+        for _ in range(n):
             elements.append(a)  # добавляем текущее число
             a, b = b, a + b  # сдвигаем пару вперёд
         return cls(elements, name="Fibonacci")
