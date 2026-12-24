@@ -1,3 +1,4 @@
+from __future__ import annotations #чтобы работало и на старых версиях
 import math  
 import operator 
 from itertools import accumulate  # накопление сумм и произведений
