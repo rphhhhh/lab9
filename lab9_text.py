@@ -1,3 +1,4 @@
+from __future__ import annotations #чтобы работало и на старых версиях
 import re
 from collections import Counter  # для подсчёта слов
 
